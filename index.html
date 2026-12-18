@@ -151,33 +151,36 @@
       /* ---------- カレンダー ---------- */
       .days { display: grid; gap: 14px; }
       .day {
-        display: flex; gap: 0;
+        display: flex; flex-direction: column; gap: 0;
         background: var(--surface); border: 1px solid var(--line);
         border-radius: var(--radius); box-shadow: var(--shadow);
         overflow: hidden;
       }
       .day.today { border-color: var(--accent); border-width: 2px; }
+      /* 日付欄はカード全幅の横1行ヘッダー。都市ラベルを狭い列に押し込まない */
       .datebox {
-        flex: none; width: 110px;
-        display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
-        padding: 14px 2px 10px; text-align: center;
+        flex: none; width: auto;
+        display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start;
+        gap: 10px;
+        padding: 10px 14px; text-align: left;
       }
       .day.c-lisbon .datebox { background: var(--lisbon-bg); }
       .day.c-barcelona .datebox { background: var(--barcelona-bg); }
       .day.c-move .datebox { background: var(--move-bg); }
-      .datebox .md { font-size: 1.45rem; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
-      .datebox .wd { font-size: 1.1rem; font-weight: 800; margin-top: 2px; }
+      .datebox .md { font-size: 1.35rem; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .datebox .wd { font-size: 1.05rem; font-weight: 800; margin-top: 0; white-space: nowrap; }
       .wd.sat { color: var(--sat); }
       .wd.sun { color: var(--sun); }
       .datebox .city {
-        margin-top: 8px; font-size: .8rem; font-weight: 800; line-height: 1.3;
-        border-radius: 999px; padding: 2px 8px; background: var(--surface);
-        white-space: nowrap;
+        margin: 0 0 0 auto; font-size: .85rem; font-weight: 800; line-height: 1.3;
+        border-radius: 999px; padding: 3px 10px; background: var(--surface);
+        white-space: nowrap; word-break: keep-all; flex: none;
+        display: inline-flex; align-items: center; gap: 4px;
       }
       .day.c-lisbon .city { color: var(--lisbon); }
       .day.c-barcelona .city { color: var(--barcelona); }
       .day.c-move .city { color: var(--move); }
-      .datebox .today-badge { margin-top: 8px; font-size: .82rem; font-weight: 800; color: var(--accent); }
+      .datebox .today-badge { margin-top: 0; font-size: .82rem; font-weight: 800; color: var(--accent); white-space: nowrap; }
       .daybody { flex: 1; padding: 14px 16px; min-width: 0; }
       .slot { display: flex; gap: 10px; align-items: baseline; padding: 3px 0; }
       .slot + .slot { border-top: 1px dashed var(--line); }
@@ -239,7 +242,7 @@
       }
 
       /* ---------- 食べ物リスト ---------- */
-      .datebox .country { font-size: .74rem; font-weight: 700; color: var(--ink2); margin-top: 5px; line-height: 1.3; word-break: keep-all; }
+      .datebox .country { font-size: .78rem; font-weight: 700; color: var(--ink2); margin-top: 0; line-height: 1.3; word-break: keep-all; white-space: nowrap; flex: none; }
       h3.sub { font-size: 1.3rem; margin: 26px 0 12px; font-weight: 800; }
       h3.sub:first-of-type { margin-top: 6px; }
       h3.sub small { display: block; font-size: .95rem; font-weight: 600; color: var(--ink2); margin-top: 2px; }
